@@ -713,7 +713,7 @@ struct std::formatter<ra::Fmt<A>, CharT>: std::formatter<std::basic_string_view<
     }
 };
 
-#if !defined(__cpp_lib_tuple_like) || (__cplusplus < 202600L)
+#if RA_FLOAT128 && (!defined(__cpp_lib_tuple_like) || (__cplusplus < 202600L))
 template <class CharT>
 struct std::formatter<std::complex<std::float128_t>, CharT>: std::formatter<std::float128_t, CharT>
 {
