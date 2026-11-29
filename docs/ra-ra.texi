@@ -2029,7 +2029,6 @@ ra::Big<int2, 0> b({}, int2 {1, 3}); // b = {int2 {3, 3}} (*)
 
 What happens here is that rank-0 @code{b} is prefix matched to rank 1 @code{int2 @{1, 3@}} which results in two assignments, first @code{b} ← 1 and then @code{b} ← 3. Compare with
 
-@c [ma116]
 @example
 @verbatim
 ra::Big<int2, 0> b({}, ra::scalar(int2 {1, 3})); // b = {int2 {1, 3}}
@@ -2038,7 +2037,7 @@ ra::Big<int2, 0> b({}, ra::scalar(int2 {1, 3})); // b = {int2 {1, 3}}
 
 The use of @ref{x-scalar,@code{scalar}} forces @code{b} to match the whole of @code{int2 @{1, 3@}} as a rank-0 object. After that, the single element in @code{b} is matched to @code{int2 @{1, 3@}}.
 
-Assignment or initialization from higher rank to lower rank is something of a footgun. Assignments have some @ref{x-axis-reductions,legitimate uses}, but initializations like @code{(*)} may become errors in future versions of @code{ra::}.
+Assignment or initialization from higher rank to lower rank is something of a footgun. Assignments have @ref{x-axis-reductions,legitimate uses}, but initializations like @code{(*)} may become errors in future versions of @code{ra::}.
 
 @section Chained assignment
 

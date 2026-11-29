@@ -48,7 +48,7 @@ namespace ra {
 // Assign ops for Iterators, might be different for Views.
 
 #define RA_ASSIGNOPS_LINE(OP)                                           \
-    for_each([](auto && y, auto && x){ /* [ra5] */ RA_FW(y) OP RA_FW(x); }, *this, RA_FW(x))
+    for_each([](auto && y, auto && x){ /* [ra19] */ RA_FW(y) OP RA_FW(x); }, *this, RA_FW(x))
 #define RA_ASSIGNOPS_DEFAULT(OP)                                        \
     constexpr void operator OP(auto && x) { RA_ASSIGNOPS_LINE(OP); }
 // Restate for iterator classes since a template doesn't replace the copy assignment. Cf RA_ASSIGNOPS on views [ra34][ra38].

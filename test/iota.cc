@@ -32,7 +32,7 @@ int main()
         tr.test(every(ra::iota(4, 1)==ra::Big<int, 1> {1, 2, 3, 4}));
         tr.test(every(ra::iota(4, 1, 2)==ra::Big<int, 1> {1, 3, 5, 7}));
     }
-// TODO whether unroll is avoided depends on ply(), have a way to require it [ra3]
+// TODO whether unroll is avoided depends on ply(), have a way to require it [ra29]
     tr.section("frame-matching, forbidding unroll");
     {
         ra::Big<int, 3> b ({3, 4, 2}, ra::none);

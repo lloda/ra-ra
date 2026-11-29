@@ -117,16 +117,22 @@ Some of these aren't bugs in the sense that I expect to solve them, but more lik
     temporaries. E.g. `auto e = temp + temp;` is unsafe. Either `obj a; obj b; auto e = a + b;` or
     `obj o = temp + temp;` is safe. Generally there's no reason to ever define expression objects
     explicitly.
-     1. [ ]
-  5. [ ]
-  6. [ ]
+  5. <2026-11-29 Sun> ra/arrays.hh (Small): T deduction works, but shape deduction doesn't:
+     - template <class T, dim_t N> f(Small<T, N> const &) fails (non-deduced context).
+     - template <class T, dim_t ... lens> f(Small<T, lens...> const &) is broken, lens is deduced to {}
+       and the argument is converted to rank-0 Small<T> via SmallArray(auto const&). This conversion
+       is forbidden [ra6] but ideally the bad deduction shouldn't happen in the first place.
+  6. [ ] <2026-11-30 Mon> SmallArray constructors forbid constructing from higher rank. This isn't
+      well defined, and forbidding it also helps protect against bad lens deduction of
+      Small<T, lens ...> [ra5].
   7. [X] test/operators.cc: Some simple expressions with scalars fail in VAL(). The patch in ra.hh
      triggers the address sanitizer in test/ra-9.cc.
   8. [ ] test/ra-6.cc: Copying iterators enables restarting (see [ra39]), but also allows danging-ref
      errors if the pointee is temp. Ideally only those only should be uncopiable.
   9. [ ] test/ra-0.cc: size(SmallArray) requires ra:: to avoid collision with std::size, but not
-     size(Big) (??).
-  10. [ ] size(ra array) is ambiguous between std::size() and ra::size().
+     size(Big) (??). Generally size(ra array) is ambiguous between std::size() and ra::size().
+  10. [ ] View const & View::operator=(nested_arg<T, Dimv> (&&x)[N]) requires a memory barrier in
+      some combination of flags.
   11. [ ]
   12. [ ] Forbid Small<T, (N>1)> a = {T{}}. This avoids a confusion with std::array<> which allows it.
   13. [ ] Cell needs to copy its Dimv in some dynamic cases, which also complicates
@@ -194,7 +200,7 @@ Some of these aren't bugs in the sense that I expect to solve them, but more lik
   - [X] beatable subscripts are not beaten if mixed with non-beatable subscripts. E.g. in
     A(vector, iota, vector) the iota isn't beaten. [ra33].
     - Fixed after rewrite of from() e9ed62aa3954dd2e3dc528c51da7269971f9c553 <2025-08-22 Fri>.
-  - [X] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=90745 (bad operator=) is cleared up. Cf [ra5].
+  - [X] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=90745 (bad operator=) is cleared up. Cf [ra19].
   - [X] Error report, debugging [3/3]
     - [X] Optionally throw instead of abort on bounds checks, etc. cf. test/ra-12.cc
       * This was fixed between v8 and v10, see examples/throw.cc.

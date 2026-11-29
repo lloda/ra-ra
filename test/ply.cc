@@ -177,7 +177,7 @@ int main()
             test(a()); // also View.
         }
     }
-    tr.section("[ra6] constructor cases with scalar or ANY arguments");
+    tr.section("constructor cases with scalar or ANY arguments");
     {
 // TODO Move these to the constructor tests, and put assignment versions here.
         tr.section("construction of 0 rank <- scalar Map");

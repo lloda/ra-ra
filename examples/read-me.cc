@@ -254,13 +254,6 @@ int main()
         cout << "a: " << a << endl;
         cout << ra::Small<int, 6>(ra::ptr(a.data())) << endl;
     }
-    tr.section("Example from manual [ma116]");
-    {
-        ra::Big<int, 2> a({3, 2}, {1, 2, 3, 4, 5, 6});
-        ra::Big<int, 1> x = {1, 10};
-        cout << (x(ra::all, ra::insert<2>) * a(ra::insert<1>)) << endl;
-        cout << (x * a(ra::insert<1>)) << endl; // same thing
-    }
     tr.section("Examples from manual [ma118]");
     {
         ra::Big<int, 2> A = {{3, 0, 0}, {4, 5, 6}, {0, 5, 6}};
@@ -281,6 +274,13 @@ int main()
         std::array y {1, 2, 3};
         auto b = to_ravel(ra::from(std::plus<>(), x, y), ra::Big<double, 2>({3, 2}, ra::none));
         tr.strict().test_eq(ra::Big<double, 2> {{11, 12}, {13, 21}, {22, 23}}, b);
+    }
+    tr.section("Example formerly in the manual [??]");
+    {
+        ra::Big<int, 2> a({3, 2}, {1, 2, 3, 4, 5, 6});
+        ra::Big<int, 1> x = {1, 10};
+        cout << (x(ra::all, ra::insert<2>) * a(ra::insert<1>)) << endl;
+        cout << (x * a(ra::insert<1>)) << endl; // same thing
     }
     return tr.summary();
 }

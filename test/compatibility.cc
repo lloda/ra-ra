@@ -27,7 +27,7 @@ int main()
             tr.test_eq(a[1], b(1));
             tr.test_eq(a[2], b(2));
          }
-// TODO actually whether unroll is avoided depends on ply, have a way to require it [ra3]
+// TODO actually whether unroll is avoided depends on ply, have a way to require it [ra29]
         tr.section("frame match ra::iter on 1st axis, forbid unroll");
         {
             std::vector const a = { 1, 2, 3 };

@@ -123,7 +123,7 @@ struct View: public ViewBase<Dimv_>
     template <int N> constexpr View const & operator=(nested_arg<T, Dimv> (&&x)[N]) const requires (CT && 1<R || 1!=len_s(0)) // nested
     {
         iter<-1>(*this) = x;
-        if !consteval { asm volatile("" ::: "memory"); } // patch for [ra01]
+        if !consteval { asm volatile("" ::: "memory"); } // patch for [ra10]
         return *this;
     }
     constexpr View const & operator=(View const & x) const { iter(*this) = x; return *this; }
@@ -198,7 +198,7 @@ SmallArray<T, Dimv_, list<nested_args ...>>
 // p1219??
     constexpr SmallArray(std::convertible_to<T> auto const & ... x) requires (sizeof...(x)==size()) { view() = { static_cast<T>(x) ... }; } // row major
     constexpr SmallArray(nested_args const & ... x) requires (1!=rank() || 1!=len(0)) { view() = { x ... }; } // nested
-    constexpr SmallArray(auto const & x) { view() = x; }
+    constexpr SmallArray(auto const & x) { if constexpr (ANY==rank_s(x)) { RA_CK(ra::rank(x)<=rank()); } else { static_assert(rank_s(x)<=rank()); } /* [ra6] */ view() = x; }
     constexpr SmallArray(Iterator auto && x) { view() = RA_FW(x); }
 #define RA_ASSIGNOPS(OP)                                                \
     constexpr decltype(auto) operator OP(T const & x) { iter(*this) OP ra::scalar(x); return *this; } /* [ra44] */ \

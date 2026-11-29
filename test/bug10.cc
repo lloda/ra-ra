@@ -13,7 +13,7 @@
 
 using std::cout;
 
-// FIXME [ra01] bug only shows up with all of: --no-sanitize -O>2, no assert (1)
+// FIXME [ra10] bug only shows up with all of: --no-sanitize -O>2, no assert (1)
 // patched with a barrier in View<..., ic_t<...>>(nested braces)
 
 int main()

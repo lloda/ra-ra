@@ -25,14 +25,13 @@ template <int rank=ra::ANY> using Uint = ra::Unique<int, rank>;
 int main()
 {
     TestRecorder tr(std::cout);
-//     tr.section("gcc 6.1 A");
-//     {
-// // Both must be lvalues [ra5]. FIXME check that these fail [ra42]
-//         ra::Unique<int, 1> a { 0, 0, 0, 0 };
-//         ra::Unique<int, 1> b { 0, 0, 0, 0 };
-//         where(ra::_0>0 && ra::_0<3, ra::_0, a) = 99;
-//         where(ra::_0>0 && ra::_0<3, a, ra::_0) = 99;
-//     }
+    tr.section("gcc 6.1 A: both args of where() must be lvalues [ra19]. FIXME check that these fail [ra42]");
+    {
+        // ra::Unique<int, 1> a { 0, 0, 0, 0 };
+        // ra::Unique<int, 1> b { 0, 0, 0, 0 };
+        // where(ra::_0>0 && ra::_0<3, ra::_0, a) = 99;
+        // where(ra::_0>0 && ra::_0<3, a, ra::_0) = 99;
+    }
     tr.section("gcc 6.1 B");
     {
         Ureal<1> a {1, 4, 2, 3};

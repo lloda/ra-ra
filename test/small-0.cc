@@ -25,9 +25,46 @@ std::string typecheck(auto && a)
     return std::source_location::current().function_name();
 };
 
+template <class T>
+constexpr size_t
+deducet(ra::Small<T, 4> const & x)
+{
+    return sizeof(x);
+}
+
+// [ra5] lens deduces to {} (!!) then constructor fails.
+template <class T, ra::dim_t ... lens>
+constexpr size_t
+deducelens(ra::Small<T, lens ...> const & x)
+{
+    return sizeof...(lens);
+}
+
 int main()
 {
     TestRecorder tr;
+    tr.section("Deduction of T in ra::Small<T, N>");
+    {
+        static_assert(4==deducet(ra::Small<char, 4> {'a', 'b', 'c', 'd'}));
+        static_assert(32==deducet(ra::Small<double, 4> {1, 2, 3, 4}));
+    }
+    tr.section("No empty deduction of lens in ra::Small<T, lens ...>  [ra5][ra42]");
+    {
+        // int a = deducelens(ra::Small<char, 3, 2>(0)); // ct fail
+        // std::cout << a << std::endl;
+    }
+    tr.section("construction from lower rank uses prefix matching");
+    {
+        ra::Small<int, 2> r1 { 1, 2 };
+        ra::Small<int, 2, 2> r2 = r1;
+        tr.strict().test_eq(ra::Small<int, 2, 2> {{1, 1}, {2, 2}}, r2);
+    }
+    tr.section("construction from higher rank is forbidden [ra6][ra42]");
+    {
+        // ra::Small<int, 2, 2> r2 = {{1, 2}, {3, 4}};
+        // ra::Small<int, 2> r1 = r2; // ct fail
+        // std::cout << r1 << std::endl;
+    }
     tr.section("std::array is used internally so these are fundamental");
     {
         static_assert(3==ra::size(std::array { 3, 4, 5 }));
@@ -75,15 +112,6 @@ int main()
     //     tr.test_eq(1, a(0, 0));
     //     tr.test_eq(2, a(0, 1));
     // }
-/*
-  Small nested constructors rely on initialized_list so that we can size-check
-  the arguments. This check has to be done at run time but I consider that
-  preferable to the builtin array syntax which defect errors non-detectable
-  (even though excess errors are compile time).
-
-  Still, if we ever want to do that, it's good to know that we can construct
-  higher rank builtin array types like this.
-*/
     tr.section("= unbraced");
     {
         ra::Small<int, 2> a = {9, 3};
